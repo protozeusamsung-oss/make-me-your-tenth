@@ -441,6 +441,15 @@ footer a{color:var(--ink2);border-bottom:1px solid var(--line2)}
   .facts{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal,.head h2 .w,.title .ch{opacity:1!important;transform:none!important}}
+
+.lsTime{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:46px}
+.lsTime>div{padding:26px 14px}.lsTime>div+div{border-left:1px solid var(--line)}
+.lsTime b{display:block;font:400 24px/1.2 var(--cap);letter-spacing:.06em}
+.lsTime span{font-size:12.5px;color:var(--ink3)}
+.lsr .row{grid-template-columns:64px 1fr 96px}
+.res{font:400 9.5px var(--cap);letter-spacing:.3em;text-transform:uppercase;text-align:right}
+.res.ok{color:var(--ok)}.res.part{color:var(--ember2)}.res.no{color:var(--bad)}
+@media (max-width:640px){.lsTime{grid-template-columns:1fr}.lsTime>div+div{border-left:0;border-top:1px solid var(--line)}.lsr .row{grid-template-columns:40px 1fr}.lsr .res{grid-column:2;text-align:left}}
 </style>
 </head>
 <body>
@@ -658,9 +667,38 @@ footer a{color:var(--ink2);border-bottom:1px solid var(--line2)}
   <div class="rows" id="fails"></div>
 </div></section>
 
+<!-- ============ LIP SYNC ============ -->
+<section id="lipsync" data-label="Lip sync & vocal expression" data-img="assets/hd/h9.6.jpg"><div class="wrap narrow">
+  <div class="head"><div class="num">012</div><h2>Lip sync and vocal expression</h2><p>My first time with lip sync, and the problem that took the most time. It has two sides: timing, so that the mouth moves when the voice does, and expression, so that it moves the way the singing feels, quiet in the verse and violent in the growl.</p></div>
+  <div class="lsTime reveal">
+    <div><b>3 h 58 min</b><span>Single-take iterations: lip sync and band performance, worked on together</span></div>
+    <div><b>1 h 51 min</b><span>Split into two generations, mostly to hold the sync</span></div>
+    <div><b>+ part of 5 h 25 min</b><span>Assembly: measuring the audio offset and keeping the sync in the edit</span></div>
+  </div>
+  <p class="note reveal" style="text-align:center;margin:-30px 0 50px">Clock time from the chat timestamps, generations included. Lip sync and vocal expression were the main problems in these phases, worked on in the same iterations as the band's performance, so the split is approximate: roughly six hours of the seventeen, plus part of the assembly.</p>
+  <h3 class="sub reveal">Timing: when the mouth moves</h3>
+  <div class="rows" id="lsRows"></div>
+  <h3 class="sub reveal">Expression: how the mouth sings</h3>
+  <div class="rows" id="lsExp"></div>
+  <h3 class="sub reveal">What is still visible</h3>
+  <ul class="imperf reveal">
+    <li>The lip sync is still exaggerated at times.</li>
+    <li>Some held notes are cut short: the word is sung, then the mouth closes before the note ends.</li>
+    <li>In the first 13.7 s the model sings one line ("…for a crown") differently from the original song; the lips follow that version.</li>
+  </ul>
+  <h3 class="sub reveal">If you are starting out</h3>
+  <div class="rows rules reveal">
+    <div class="row"><span class="n">01</span><span class="t">Keep each generation short<span class="d">Around 15 to 20 seconds held; 34 seconds drifted. Cut on a clear musical hit and start the next part on the last frame.</span></span></div>
+    <div class="row"><span class="n">02</span><span class="t">Describe the mouth, not the accuracy<span class="d">"Exactly synced" made it worse. A loose mouth that follows the sound, and vowels held open on long notes, worked better.</span></span></div>
+    <div class="row"><span class="n">03</span><span class="t">Describe the effort, not the emotion word<span class="d">"Screams" gave a polite open mouth. Jaw, lips, eyes, neck and breath, written for that exact stretch of the song, gave the intensity.</span></span></div>
+    <div class="row"><span class="n">04</span><span class="t">One audio track per generation<span class="d">Extra vocal tracks did not help and can push you past the 45-second audio limit.</span></span></div>
+    <div class="row"><span class="n">05</span><span class="t">The lips follow the model's audio, not yours<span class="d">Measure the offset before replacing the audio. Where the lips are visible, keeping the generated vocal may be the only way to stay in sync.</span></span></div>
+  </div>
+</div></section>
+
 <!-- ============ ANATOMY ============ -->
 <section id="prompt" data-label="Prompt anatomy" data-img="assets/hd/h9.6.jpg"><div class="wrap">
-  <div class="head"><div class="num">012</div><h2>Eight layers, always in this order</h2><p>Models weigh what they read first, so the camera and the look come before the story. Pick a layer to see the real text used.</p></div>
+  <div class="head"><div class="num">013</div><h2>Eight layers, always in this order</h2><p>Models weigh what they read first, so the camera and the look come before the story. Pick a layer to see the real text used.</p></div>
   <div class="anat reveal">
     <div class="layers" id="layers"></div>
     <div class="code"><button class="tbtn copy" id="copyBtn">Copy</button><p class="why" id="layerWhy"></p><pre id="layerCode"></pre></div>
@@ -669,7 +707,7 @@ footer a{color:var(--ink2);border-bottom:1px solid var(--line2)}
 
 <!-- ============ POST ============ -->
 <section id="post" data-label="Post-production" data-img="assets/hd/h26.8.jpg"><div class="wrap">
-  <div class="head"><div class="num">013</div><h2>Post-production, step by step</h2><p>Each correction was based on a measurement: audio cross-correlation, onset detection, loudness metering and colour statistics. Hover or tap the timeline.</p></div>
+  <div class="head"><div class="num">014</div><h2>Post-production, step by step</h2><p>Each correction was based on a measurement: audio cross-correlation, onset detection, loudness metering and colour statistics. Hover or tap the timeline.</p></div>
   <div class="reveal">
     <div class="track" id="track"><div class="ph" id="ph"></div></div>
     <div class="ruler"><span>0 s</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span><span>33.7 s</span></div>
@@ -699,7 +737,7 @@ footer a{color:var(--ink2);border-bottom:1px solid var(--line2)}
 
 <!-- ============ BUDGET ============ -->
 <section id="budget" data-label="Budget & checkpoints" data-img="assets/hd/h29.5.jpg"><div class="wrap narrow">
-  <div class="head"><div class="num">014</div><h2>Decide where you stop before you start</h2><p>With pay-per-generation tools, an important part of the work is deciding when the result is good enough, and when it will not get there.</p></div>
+  <div class="head"><div class="num">015</div><h2>Decide where you stop before you start</h2><p>With pay-per-generation tools, an important part of the work is deciding when the result is good enough, and when it will not get there.</p></div>
   <div class="bl reveal" id="bl"><div class="sp2" id="spent"></div>
     <div class="cp" style="left:14%">1<span>References approved</span></div>
     <div class="cp" style="left:36%">2<span>First 480p draft reads right</span></div>
@@ -730,7 +768,7 @@ footer a{color:var(--ink2);border-bottom:1px solid var(--line2)}
 
 <!-- ============ COSTS ============ -->
 <section id="costs" data-label="What it cost" data-img="assets/hd/h31.0.jpg"><div class="wrap">
-  <div class="head"><div class="num">015</div><h2>What it cost</h2><p>Every clip generated for this video, abandoned concepts excluded. Everything in US dollars; where I paid in euros, the dollar figure is an estimate.</p></div>
+  <div class="head"><div class="num">016</div><h2>What it cost</h2><p>Every clip generated for this video, abandoned concepts excluded. Everything in US dollars; where I paid in euros, the dollar figure is an estimate.</p></div>
   <div class="money reveal">
     <div><b>$24.92</b><span>all video generation, paid<br>(50 % launch discount)</span></div>
     <div><b>≈ $28</b><span>everything pay-per-use,<br>upscale included</span></div>
@@ -770,7 +808,7 @@ footer a{color:var(--ink2);border-bottom:1px solid var(--line2)}
 
 <!-- ============ TOOLS + CHECKLIST ============ -->
 <section id="lessons" data-label="Toolchain & checklist" data-img="assets/hd/h18.6.jpg"><div class="wrap narrow">
-  <div class="head"><div class="num">016</div><h2>If I did it again</h2></div>
+  <div class="head"><div class="num">017</div><h2>If I did it again</h2></div>
   <div class="rows tools reveal" style="margin-bottom:60px">
     <div class="row"><span class="t">Song</span><span class="d" style="margin:0">Suno v6 Pro (Pro plan); style and lyric prompts written with a separate Claude project I use for Suno</span></div>
     <div class="row"><span class="t">Direction &amp; edit</span><span class="d" style="margin:0">Claude Opus 5.5 (High effort) on the Claude Pro plan, with the film-ai skills; ffmpeg, librosa, NumPy and SciPy under the hood</span></div>
@@ -973,7 +1011,7 @@ const SECS=$$('section[data-label]');
     let cur=-1;SECS.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)cur=i});
     where.innerHTML=cur<0?'':`${pad(cur+1)} · <b>${SECS[cur].dataset.label}</b>`;
     sent.classList.toggle('hide',h.scrollTop<innerHeight*.5||h.scrollHeight-h.scrollTop-innerHeight<200);
-    const id=cur<0?'':SECS[cur].id;const map={journey:'journey',time:'journey',skills:'skills',copilot:'skills',refs:'skills',happywan:'happywan',failures:'happywan',prompt:'happywan',post:'happywan',budget:'costs',costs:'costs'};
+    const id=cur<0?'':SECS[cur].id;const map={journey:'journey',time:'journey',skills:'skills',copilot:'skills',refs:'skills',happywan:'happywan',failures:'happywan',prompt:'happywan',lipsync:'happywan',post:'happywan',budget:'costs',costs:'costs'};
     $$('a',sent).forEach(a=>a.classList.toggle('on',a.dataset.id===map[id]));};
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 })();
@@ -1095,6 +1133,29 @@ $('#fixes').innerHTML=FIXES.map(f=>`<div class="row reveal"><span class="v">${f[
 $$('#check li').forEach((li,i)=>{const k='mmyt-check-'+i;try{if(localStorage.getItem(k))li.classList.add('done')}catch(e){}
   li.onclick=()=>{li.classList.toggle('done');try{li.classList.contains('done')?localStorage.setItem(k,1):localStorage.removeItem(k)}catch(e){}}});
 
+
+/* ---------- lip sync ---------- */
+(function(){const L=[
+ ['One 34-second take, full mix as audio','no','Failed','A beautiful opening, then she started singing other words, lost the lyrics and only found them again near the chorus.'],
+ ['"Lips exactly synced" in the prompt','no','Failed','The mouth over-articulated every syllable: exaggerated, theatrical diction.'],
+ ['A natural, loose mouth that follows the sound','part','Partly','Less exaggeration. It still shows at times.'],
+ ['Held notes measured and written into the timeline','part','Partly','Long notes were measured from the audio, with the instruction to keep the vowel open for their whole length. Better, but some words are still cut short.'],
+ ['Only the changed block pasted as the new prompt','no','Failed','My mistake: without the references and the audio role, the sync was lost completely. Always paste the full prompt.'],
+ ['A mix with the vocal turned up','no','Failed','No gain: the model re-synthesises the voice anyway.'],
+ ['Mix plus the isolated vocal as a second audio track','no','Failed','Over the 45-second audio-reference limit. Once the video was split so that it fitted, the second track made the model drift.'],
+ ['Two generations of about 14 and 20 s, cut on the chorus hit','ok','Worked','One audio track each; part 2 starts on the last frame of part 1. The sync held much better than in the single take.'],
+ ['In the edit: measure the offset, keep the generated vocal','ok','Worked, with a cost','The generated audio was about 270 ms late in part 1 and 150 ms in part 2. Putting the original song under part 1 broke the lips on the growl, so part 1 keeps the model\'s audio, tone-matched to the original. The cost: one line is sung differently.']];
+ const box=$('#lsRows');box.classList.add('lsr');
+ box.innerHTML=L.map((r,i)=>`<div class="row reveal"><span class="n">${pad(i+1)}</span><span class="t">${r[0]}<span class="d">${r[3]}</span></span><span class="res ${r[1]}">${r[2]}</span></div>`).join('');
+ const E=[
+ ['"Screams" with no physical description','no','Failed','A polite open mouth with no effort behind it: it did not look like a growl.'],
+ ['The growl described as a body doing it','ok','Worked','Pushed up from the stomach, shoulders rising, jaw dropped wide, upper lip curled back over the teeth, eyes squeezed shut, tendons out on the neck, the whole body shaking. This is the version used in the video.'],
+ ['A scream reference image for the expression only','ok','Worked','In the first band keyframe she no longer looked like herself when screaming. A separate scream image, told to give only the expression while the face always comes from the face reference, kept her identity.'],
+ ['Intensity written per stretch of the song','ok','Mostly','Timestamps from the audio analysis: an intimate verse, then the growl from 8 to 12.4 s, then the chorus. Each stretch got its own mouth and body, so the emphasis rises with the song.'],
+ ['Held notes: the vowel stays open','part','Partly','Asking the mouth to stay open and shaped on the vowel for the whole note helped the emphasis on long words. Some are still closed too early.'],
+ ['Only the singer sings','ok','Worked','"The musicians never sing or mouth words", written in the closing block of every prompt, so that the vocal drives one mouth only.']];
+ const ex=$('#lsExp');ex.classList.add('lsr');
+ ex.innerHTML=E.map((r,i)=>`<div class="row reveal"><span class="n">${pad(i+1)}</span><span class="t">${r[0]}<span class="d">${r[3]}</span></span><span class="res ${r[1]}">${r[2]}</span></div>`).join('');})();
 $$('.reveal').forEach(watch);
 </script>
 </body>
